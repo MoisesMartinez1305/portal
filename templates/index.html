@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for app in aplicaciones %}
+    <div class="col">
+        <div class="card app-card" onclick="window.location.href='{{ app.url }}'">
+            <div class="card-img-top text-center" style="background-color: {{ app.color }};">
+                {% if app.imagen %}
+                    <img src="{{ app.imagen }}" class="img-fluid" alt="{{ app.nombre }}" style="max-height: 64px;">
+                {% else %}
+                    <i class="fas fa-futbol fa-3x" style="color: {{ app.color }};"></i>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ app.nombre }}</h5>
+                <p class="card-text">{{ app.descripcion }}</p>
+            </div>
+            <div class="card-footer bg-transparent">
+                <small class="text-muted">Haz click para acceder</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
